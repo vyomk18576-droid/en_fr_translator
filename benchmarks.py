@@ -20,7 +20,7 @@ def log_softmax(x):
     return x - lse
 
 
-def translate_fast(text, session, tokenizer, beam_width=3, max_len=128, batch_beams=True):
+def translate_fast(text, session, tokenizer, beam_width=3, max_len=128, batch_beams=False):
     t_total_start = time.perf_counter()
 
     source_ids = tokenizer.encode(text, out_type=int, add_bos=True, add_eos=True)
