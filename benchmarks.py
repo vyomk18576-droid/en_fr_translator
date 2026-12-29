@@ -20,7 +20,7 @@ def log_softmax(x):
     return x - lse
 
 
-def translate_fast(text, session, tokenizer, beam_width=3, max_len=128, batch_beams=False):
+def translate_fast(text, session, tokenizer, beam_width=3, max_len=128, batch_beams=True):
     t_total_start = time.perf_counter()
 
     source_ids = tokenizer.encode(text, out_type=int, add_bos=True, add_eos=True)
@@ -130,7 +130,7 @@ def main():
     ram_after_load = get_ram_mb()
 
     # Check if dynamic batching is supported by the exported graph
-    batch_beams = True
+    batch_beams = False
     try:
         translate_fast(args.text, session, tokenizer, beam_width=args.beam_width, batch_beams=True)
     except Exception:
