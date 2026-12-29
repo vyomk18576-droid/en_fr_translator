@@ -7,6 +7,7 @@ __pycache__/
 venv/
 env/
 .env
+.venv/
 
 # Large model files (Weights are hosted on Hugging Face)
 *.onnx
@@ -19,3 +20,6 @@ env/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Profiling traces
+en_fr_trace_*.json
