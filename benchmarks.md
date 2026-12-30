@@ -1,4 +1,6 @@
-Translation: Les modèles d'apprentissage des machines exigent un profil prudent avant le déploiement.
+## Normal (FP32) Version
+
+Translation: **Les modèles d'apprentissage des machines exigent un profil prudent avant le déploiement.**
 
 Output Tokens: 15 | session.run() calls: 88
 
@@ -25,14 +27,10 @@ Latency P50 / P95: 25604.66 ms / 40674.70 ms
 Throughput: 0.52 tokens/sec
 
 
-
-Operator trace saved: en_fr_trace_2026-12-30_19-59-15_403.json (open in https://ui.perfetto.dev)
-
+## Quantized Version
 
 
-
-
-Translation (INT8): Les modèles d'apprentissage des machines exigent un profil prudent avant le déploiement.
+Translation (INT8): **Les modèles d'apprentissage des machines exigent un profil prudent avant le déploiement.**
 
 Batched Beams: False | Output Tokens: 15 | session.run() calls: 47
 
