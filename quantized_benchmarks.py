@@ -129,14 +129,9 @@ def main():
     load_ms = (time.perf_counter() - t0) * 1000
     ram_after_load = get_ram_mb()
 
-    # Check if dynamic batching is supported by the exported graph
+    # Warmup (graph has fixed batch_size=1)
     batch_beams = False
-    try:
-        translate_fast(args.text, session, tokenizer, beam_width=args.beam_width, batch_beams=True)
-    except Exception:
-        batch_beams = False
-        print("Note: ONNX graph has fixed batch_size=1; falling back to unbatched beams.")
-        translate_fast(args.text, session, tokenizer, beam_width=args.beam_width, batch_beams=False)
+    translate_fast(args.text, session, tokenizer, beam_width=args.beam_width, batch_beams=False)
 
     # --- 3. Benchmark ---
     results = []

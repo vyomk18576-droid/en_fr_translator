@@ -30,6 +30,21 @@ pip install -r requirements.txt
 python inference.py --text "Hello, how are you?"
 ```
 
+## CPU Profiling & Quantization
+
+Benchmarked over 10 runs on Windows CPU (`ONNX Runtime CPUExecutionProvider`, `beam_width=3`, Python 3.12) using `"Machine learning models require careful profiling before deployment."` (15 output tokens, identical translation across FP32 and INT8):
+
+| Metric | FP32 Baseline (`benchmarks.py`) | INT8 + Early Stop (`quantize_and_benchmark.py`) | Change |
+| :--- | :---: | :---: | :---: |
+| Disk Size | 316.75 MB | 80.66 MB | 3.93x smaller |
+| Model Load Time | 392.30 ms | 293.03 ms | 1.34x faster |
+| Static / Peak RAM (RSS) | 235.33 / 309.96 MB | 102.65 / 212.41 MB | -31.5% peak RAM |
+| `session.run()` Calls | 88 | 47 | 1.87x fewer (early stop) |
+| ORT Time / Call | 327.75 ms | 9.40 ms | 34.9x faster (dynamic INT8) |
+| Latency (Mean / P50 / P95) | 28,984 / 25,605 / 40,675 ms | 492 / 492 / 501 ms | 59x mean / 81x P95 |
+| Throughput | 0.52 tok/s | 30.51 tok/s | ~59x higher |
+
+Full profiling results are available in **benchmarks.md** file above
 
 ## Roadmap
 - [x] Export PyTorch Transformer to ONNX format.
